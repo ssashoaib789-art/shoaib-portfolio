@@ -1,41 +1,41 @@
 
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  ArrowUpRight,
   ArrowDown,
-  Download,
-  Mail,
-  MapPin,
-  Code2,
+  ArrowUpRight,
   BrainCircuit,
-  Database,
-  Sparkles,
-  ExternalLink,
-  Play,
-  X,
   ChevronLeft,
   ChevronRight,
+  Code2,
+  Database,
+  Download,
+  ExternalLink,
   Images,
+  Mail,
+  MapPin,
+  Play,
+  Sparkles,
+  X,
 } from "lucide-react";
 
 const ragScreenshots = [
   {
     src: "/projects/rag-interface.png",
     title: "Document Q&A Interface",
-    description: "Streamlit interface with a six-document knowledge base.",
+    description: "The Streamlit interface for querying a PDF knowledge base.",
   },
   {
     src: "/projects/rag-answer.png",
     title: "Grounded Answer & Citation",
-    description: "Generated answer with a reference to the source PDF and page.",
+    description: "A generated answer supported by a PDF source reference.",
   },
   {
     src: "/projects/rag-fallback.png",
     title: "Unsupported Question Handling",
-    description: "Fallback response when relevant document evidence is unavailable.",
+    description: "A fallback when the documents do not contain the answer.",
   },
 ];
 
@@ -45,14 +45,14 @@ const projects = [
     category: "GENERATIVE AI / RAG",
     title: "RAG Document Q&A",
     description:
-      "Developed a document intelligence application that retrieves relevant information from PDFs and generates grounded answers using a local language model. Includes source citations and fallback handling for unsupported questions.",
+      "Built a document intelligence application that retrieves relevant PDF content and generates context-grounded answers using a local language model. Includes source citations and fallback handling for unsupported questions.",
     tags: [
       "Python",
       "Streamlit",
       "Ollama",
       "Qwen 2.5 3B",
       "ChromaDB",
-      "Sentence Transformers",
+      "Embeddings",
     ],
     link: "https://github.com/ssashoaib789-art/rag-document-qa",
     demo: "https://www.loom.com/share/d18c7c31e0184c248aa5772455d266a1",
@@ -66,8 +66,13 @@ const projects = [
     category: "MACHINE LEARNING",
     title: "Predictive Maintenance for Electrical Motors",
     description:
-      "Built a machine learning pipeline to process electrical motor sensor signals, extract statistical features, and classify motor operating conditions using supervised learning.",
-    tags: ["Python", "Scikit-learn", "Random Forest", "Signal Processing"],
+      "Developed a machine learning pipeline to process electrical motor sensor signals, extract statistical features, and classify motor conditions using supervised learning.",
+    tags: [
+      "Python",
+      "Scikit-learn",
+      "Random Forest",
+      "Signal Processing",
+    ],
     link: "",
     demo: "",
     image: "",
@@ -80,7 +85,7 @@ const projects = [
     category: "HEALTHCARE AI",
     title: "Healthcare Intelligence System",
     description:
-      "Developed a healthcare analytics application featuring machine learning, anomaly detection, and interactive dashboards for exploring health-related datasets.",
+      "Created a healthcare intelligence application combining machine learning, anomaly detection, and interactive dashboards for exploring health-related data.",
     tags: ["Python", "Streamlit", "Scikit-learn", "SQLite"],
     link: "",
     demo: "",
@@ -110,8 +115,8 @@ const skills = [
       "Retrieval-Augmented Generation",
       "LLMs",
       "Ollama",
-      "Vector Databases",
       "Embeddings",
+      "Vector Databases",
       "ChromaDB",
     ],
   },
@@ -132,6 +137,7 @@ const fadeUp = {
 export default function Home() {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [activeScreenshot, setActiveScreenshot] = useState(0);
+  const reducedMotion = useReducedMotion();
 
   const openGallery = (index = 0) => {
     setActiveScreenshot(index);
@@ -139,69 +145,145 @@ export default function Home() {
   };
 
   const changeScreenshot = (direction: number) => {
-    setActiveScreenshot((current) =>
-      (current + direction + ragScreenshots.length) %
-      ragScreenshots.length
+    setActiveScreenshot(
+      (current) =>
+        (current + direction + ragScreenshots.length) %
+        ragScreenshots.length
     );
   };
 
+  useEffect(() => {
+    if (!galleryOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setGalleryOpen(false);
+
+      if (event.key === "ArrowRight") {
+        setActiveScreenshot((current) =>
+          (current + 1) % ragScreenshots.length
+        );
+      }
+
+      if (event.key === "ArrowLeft") {
+        setActiveScreenshot(
+          (current) =>
+            (current - 1 + ragScreenshots.length) %
+            ragScreenshots.length
+        );
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [galleryOpen]);
+
   return (
-    <main className="min-h-screen bg-[#09090f] text-white selection:bg-violet-500/40">
+    <main className="min-h-screen overflow-x-hidden bg-[#09090f] text-white selection:bg-violet-500/40">
       {/* NAVIGATION */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#09090f]/85 backdrop-blur-xl">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <a href="#" className="text-xl font-bold tracking-tight">
-            SH<span className="text-violet-400">.</span>
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#09090f]/90 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-6">
+          <a
+            href="#home"
+            aria-label="Shaik Shoaib Ahmed - Home"
+            className="shrink-0 text-sm font-bold tracking-tight transition hover:opacity-80 sm:text-lg"
+          >
+            Shaik Shoaib{" "}
+            <span className="text-violet-400">Ahmed.</span>
           </a>
 
-          <div className="hidden items-center gap-8 text-sm text-zinc-400 md:flex">
-            <a href="#about" className="hover:text-white">About</a>
-            <a href="#experience" className="hover:text-white">Experience</a>
-            <a href="#projects" className="hover:text-white">Projects</a>
-            <a href="#skills" className="hover:text-white">Skills</a>
+          <div className="hidden items-center gap-7 text-sm text-zinc-400 md:flex">
+            <a href="#about" className="transition hover:text-white">
+              About
+            </a>
+            <a href="#experience" className="transition hover:text-white">
+              Experience
+            </a>
+            <a href="#projects" className="transition hover:text-white">
+              Projects
+            </a>
+            <a href="#skills" className="transition hover:text-white">
+              Skills
+            </a>
           </div>
 
           <a
             href="#contact"
-            className="rounded-full border border-violet-400/40 px-5 py-2 text-sm text-violet-300 transition hover:bg-violet-500/10"
+            className="shrink-0 rounded-full border border-violet-400/40 px-3 py-2 text-xs font-medium text-violet-300 transition hover:bg-violet-500/10 sm:px-5 sm:text-sm"
           >
             Let&apos;s Talk ↗
           </a>
         </nav>
       </header>
 
-      {/* HERO */}
-      <section className="relative mx-auto flex min-h-[85vh] max-w-6xl flex-col justify-center px-6 py-24">
+      {/* HERO - ANIMATED INTRODUCTION */}
+      <section
+        id="home"
+        className="relative mx-auto flex min-h-[85vh] max-w-6xl flex-col justify-center px-6 py-24"
+      >
         <div className="pointer-events-none absolute right-0 top-20 h-80 w-80 rounded-full bg-violet-600/10 blur-[110px]" />
 
-        <motion.div {...fadeUp} className="relative">
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-4 py-2 text-xs text-emerald-400">
+        <div className="relative">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-8 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-4 py-2 text-xs text-emerald-400"
+          >
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Open to AI / ML Opportunities
-          </div>
+          </motion.div>
 
-          <p className="mb-5 text-sm font-medium uppercase tracking-[0.25em] text-violet-400">
-            Hello, I&apos;m Shoaib Ahmed
-          </p>
+          <motion.p
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.12 }}
+            className="mb-5 text-sm font-medium uppercase tracking-[0.18em] text-violet-400 sm:tracking-[0.25em]"
+          >
+            Hello, I&apos;m Shaik Shoaib Ahmed
+          </motion.p>
 
-          <h1 className="max-w-5xl text-5xl font-bold leading-[1.1] tracking-tight sm:text-7xl lg:text-8xl">
+          <motion.h1
+            initial={reducedMotion ? false : { opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.8,
+              delay: 0.25,
+              ease: "easeOut",
+            }}
+            className="max-w-5xl text-5xl font-bold leading-[1.1] tracking-tight sm:text-7xl lg:text-8xl"
+          >
             I build things
             <br />
             <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
               that think.
             </span>
-          </h1>
+          </motion.h1>
 
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-zinc-400">
+          <motion.p
+            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.45 }}
+            className="mt-8 max-w-2xl text-lg leading-relaxed text-zinc-400"
+          >
             AI Engineer focused on Generative AI, Retrieval-Augmented
             Generation, Machine Learning, and Python development.
             I enjoy turning complex ideas into working applications.
-          </p>
+          </motion.p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="mt-10 flex flex-wrap gap-4"
+          >
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-violet-500 px-7 py-3 font-medium text-white transition hover:bg-violet-600"
+              className="inline-flex items-center gap-2 rounded-full bg-violet-500 px-7 py-3 font-medium transition hover:bg-violet-600"
             >
               Explore My Work <ArrowUpRight size={18} />
             </a>
@@ -212,28 +294,35 @@ export default function Home() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3 font-medium transition hover:border-violet-400"
             >
-              <Download size={18} /> Resume
+              <Download size={18} />
+              Resume
             </a>
-          </div>
+          </motion.div>
 
-          <div className="mt-14 flex flex-wrap items-center gap-6 text-sm text-zinc-500">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.75 }}
+            className="mt-14 flex flex-wrap items-center gap-6 text-sm text-zinc-500"
+          >
             <span className="flex items-center gap-2">
-              <MapPin size={16} /> Andhra Pradesh, India
+              <MapPin size={16} />
+              Andhra Pradesh, India
             </span>
             <span>AI Engineer · Python Developer</span>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         <a
           href="#about"
-          className="mt-16 flex items-center gap-2 text-sm text-zinc-500 hover:text-white"
+          className="mt-16 flex items-center gap-2 text-sm text-zinc-500 transition hover:text-white"
         >
           Scroll to explore <ArrowDown size={16} />
         </a>
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="border-t border-white/10 px-6 py-28">
+      <section id="about" className="scroll-mt-20 border-t border-white/10 px-6 py-28">
         <motion.div {...fadeUp} className="mx-auto max-w-6xl">
           <p className="mb-4 text-sm uppercase tracking-[0.2em] text-violet-400">
             01 / About
@@ -245,9 +334,10 @@ export default function Home() {
 
           <div className="grid gap-12 md:grid-cols-2">
             <p className="text-lg leading-relaxed text-zinc-400">
-              I&apos;m a 2026 B.Tech graduate in Electrical and Electronics
-              Engineering with a specialization in Artificial Intelligence
-              and Machine Learning from KL University.
+              I&apos;m a 2026 B.Tech graduate in Electrical and
+              Electronics Engineering with a specialization in
+              Artificial Intelligence and Machine Learning from
+              KL University.
             </p>
 
             <p className="text-lg leading-relaxed text-zinc-400">
@@ -264,7 +354,7 @@ export default function Home() {
       {/* EXPERIENCE */}
       <section
         id="experience"
-        className="border-t border-white/10 bg-white/[0.02] px-6 py-28"
+        className="scroll-mt-20 border-t border-white/10 bg-white/[0.02] px-6 py-28"
       >
         <motion.div {...fadeUp} className="mx-auto max-w-6xl">
           <p className="mb-4 text-sm uppercase tracking-[0.2em] text-violet-400">
@@ -309,8 +399,11 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* PROJECTS */}
-      <section id="projects" className="border-t border-white/10 px-6 py-28">
+      {/* PROJECTS - ENHANCED PREVIEWS */}
+      <section
+        id="projects"
+        className="scroll-mt-20 border-t border-white/10 px-6 py-28"
+      >
         <div className="mx-auto max-w-6xl">
           <motion.div {...fadeUp} className="mb-14">
             <p className="mb-4 text-sm uppercase tracking-[0.2em] text-violet-400">
@@ -335,31 +428,35 @@ export default function Home() {
                 <motion.article
                   key={project.number}
                   {...fadeUp}
-                  className="group overflow-hidden rounded-3xl border border-white/10 bg-[#11111a] transition hover:border-violet-400/40"
+                  className="group overflow-hidden rounded-3xl border border-white/10 bg-[#11111a] transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/40 hover:shadow-[0_20px_60px_-30px_rgba(139,92,246,0.3)]"
                 >
-                  {/* PROJECT IMAGE */}
+                  {/* IMAGE PREVIEW */}
                   <div
                     className={`relative flex h-56 items-center justify-center overflow-hidden bg-gradient-to-br ${project.gradient}`}
                   >
                     {project.image ? (
                       <img
                         src={project.image}
-                        alt={`${project.title} screenshot`}
-                        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                        alt={`${project.title} application interface`}
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <Icon
                         size={72}
                         strokeWidth={1}
-                        className="text-white/60 transition duration-300 group-hover:scale-110 group-hover:text-violet-300"
+                        className="text-white/60 transition duration-500 group-hover:scale-110 group-hover:text-violet-300"
                       />
+                    )}
+
+                    {project.image && (
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11111a]/60 via-transparent to-transparent" />
                     )}
 
                     {project.hasGallery && (
                       <button
                         type="button"
                         onClick={() => openGallery(0)}
-                        className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full border border-white/20 bg-black/75 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-violet-600"
+                        className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/80 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-violet-600"
                       >
                         <Images size={15} />
                         View Screenshots
@@ -367,9 +464,9 @@ export default function Home() {
                     )}
                   </div>
 
-                  {/* PROJECT CONTENT */}
+                  {/* PROJECT DETAILS */}
                   <div className="p-7">
-                    <div className="mb-5 flex items-center justify-between">
+                    <div className="mb-5 flex items-center justify-between gap-3">
                       <span className="text-xs font-semibold tracking-[0.15em] text-violet-400">
                         {project.category}
                       </span>
@@ -378,7 +475,7 @@ export default function Home() {
                       </span>
                     </div>
 
-                    <h3 className="text-2xl font-semibold tracking-tight">
+                    <h3 className="text-2xl font-semibold tracking-tight transition group-hover:text-violet-200">
                       {project.title}
                     </h3>
 
@@ -403,9 +500,10 @@ export default function Home() {
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-sm font-medium text-white transition hover:text-violet-400"
+                          className="inline-flex items-center gap-2 text-sm font-medium transition hover:text-violet-400"
                         >
-                          View on GitHub <ExternalLink size={15} />
+                          View on GitHub
+                          <ExternalLink size={15} />
                         </a>
                       )}
 
@@ -444,7 +542,7 @@ export default function Home() {
       {/* SKILLS */}
       <section
         id="skills"
-        className="border-t border-white/10 bg-white/[0.02] px-6 py-28"
+        className="scroll-mt-20 border-t border-white/10 bg-white/[0.02] px-6 py-28"
       >
         <motion.div {...fadeUp} className="mx-auto max-w-6xl">
           <p className="mb-4 text-sm uppercase tracking-[0.2em] text-violet-400">
@@ -462,9 +560,12 @@ export default function Home() {
               return (
                 <div
                   key={skill.title}
-                  className="rounded-3xl border border-white/10 bg-[#11111a] p-8"
+                  className="rounded-3xl border border-white/10 bg-[#11111a] p-8 transition-all duration-300 hover:border-violet-400/30 hover:bg-[#151520]"
                 >
-                  <Icon size={30} className="mb-6 text-violet-400" />
+                  <Icon
+                    size={30}
+                    className="mb-6 text-violet-400"
+                  />
 
                   <h3 className="mb-6 text-xl font-semibold">
                     {skill.title}
@@ -488,7 +589,10 @@ export default function Home() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="border-t border-white/10 px-6 py-28">
+      <section
+        id="contact"
+        className="scroll-mt-20 border-t border-white/10 px-6 py-28"
+      >
         <motion.div
           {...fadeUp}
           className="mx-auto max-w-6xl text-center"
@@ -522,7 +626,7 @@ export default function Home() {
               href="https://github.com/ssashoaib789-art"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white"
+              className="transition hover:text-white"
             >
               GitHub ↗
             </a>
@@ -531,7 +635,7 @@ export default function Home() {
               href="https://www.linkedin.com/in/shoaib-ahmed-eee-aiml/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white"
+              className="transition hover:text-white"
             >
               LinkedIn ↗
             </a>
@@ -539,36 +643,73 @@ export default function Home() {
         </motion.div>
       </section>
 
+      {/* SARCASTIC DEVELOPER NOTE */}
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#0d0b16] px-6 py-20">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-96 max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600/10 blur-[100px]" />
+
+        <motion.div
+          {...fadeUp}
+          className="relative mx-auto max-w-3xl text-center"
+        >
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-500/5 px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-violet-400">
+            <span className="h-2 w-2 rounded-full bg-violet-400 motion-safe:animate-pulse" />
+            Developer&apos;s Note
+          </div>
+
+          <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">
+            The best is yet to{" "}
+            <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+              compile.
+            </span>
+          </h2>
+
+          <p className="mt-6 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            This portfolio is a work in progress.
+            <br />
+            New projects are loading. Bugs are being negotiated with.
+          </p>
+
+          <div className="mt-8 inline-flex items-center gap-2 font-mono text-xs text-zinc-500">
+            <span className="text-emerald-400">●</span>
+            STATUS: CONTINUOUSLY EVOLVING
+            <span className="text-violet-400 motion-safe:animate-pulse">
+              _
+            </span>
+          </div>
+        </motion.div>
+      </section>
+
       {/* FOOTER */}
       <footer className="border-t border-white/10 px-6 py-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-zinc-500">
-          <p>© 2026 Shoaib Ahmed. All rights reserved.</p>
+          <p>© 2026 Shaik Shoaib Ahmed. All rights reserved.</p>
           <p>Built with Next.js, Tailwind CSS & Motion.</p>
         </div>
       </footer>
 
-      {/* SCREENSHOT GALLERY MODAL */}
+      {/* RAG SCREENSHOT GALLERY */}
       <AnimatePresence>
         {galleryOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 backdrop-blur-xl sm:p-8"
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/95 p-4 backdrop-blur-xl sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label="RAG project screenshots"
           >
-            <div className="flex w-full max-w-6xl flex-col gap-5">
-              {/* GALLERY HEADER */}
+            <div className="my-auto flex w-full max-w-6xl flex-col gap-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs uppercase tracking-[0.2em] text-violet-400">
                     RAG DOCUMENT Q&A
                   </p>
+
                   <h3 className="mt-2 text-xl font-semibold sm:text-2xl">
                     {ragScreenshots[activeScreenshot].title}
                   </h3>
+
                   <p className="mt-2 text-sm text-zinc-400">
                     {ragScreenshots[activeScreenshot].description}
                   </p>
@@ -577,15 +718,14 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setGalleryOpen(false)}
-                  className="rounded-full border border-white/20 bg-white/10 p-3 transition hover:bg-white/20"
+                  className="shrink-0 rounded-full border border-white/20 bg-white/10 p-3 transition hover:bg-white/20"
                   aria-label="Close gallery"
                 >
                   <X size={20} />
                 </button>
               </div>
 
-              {/* MAIN SCREENSHOT */}
-              <div className="relative flex items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#11111a]">
+              <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#11111a]">
                 <img
                   src={ragScreenshots[activeScreenshot].src}
                   alt={ragScreenshots[activeScreenshot].title}
@@ -593,7 +733,6 @@ export default function Home() {
                 />
               </div>
 
-              {/* GALLERY CONTROLS */}
               <div className="flex items-center justify-between gap-4">
                 <button
                   type="button"
@@ -616,6 +755,7 @@ export default function Home() {
                           : "w-2.5 bg-zinc-600 hover:bg-zinc-400"
                       }`}
                       aria-label={`View screenshot ${index + 1}`}
+                      aria-current={index === activeScreenshot ? "true" : undefined}
                     />
                   ))}
                 </div>
