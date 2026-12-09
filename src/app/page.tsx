@@ -393,7 +393,7 @@ export default function Home() {
             </a>
 
             <a
-              href="mailto:YOUR_EMAIL@example.com"
+              href="mailto:ssashoaib789@gmail.com"
               className="flex items-center gap-2 rounded-xl bg-violet-500 px-6 py-3 text-sm font-medium transition hover:bg-violet-400"
             >
               <Mail size={16} /> Email Me
