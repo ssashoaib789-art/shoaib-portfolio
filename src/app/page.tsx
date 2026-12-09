@@ -13,6 +13,7 @@ import {
   Database,
   Sparkles,
   ExternalLink,
+  Play,
 } from "lucide-react";
 
 const projects = [
@@ -21,192 +22,210 @@ const projects = [
     category: "GENERATIVE AI / RAG",
     title: "RAG Document Q&A",
     description:
-      "Built a document intelligence system that answers questions from uploaded PDFs using semantic search, vector embeddings and local language models.",
-    tags: ["Python", "Ollama", "Qwen", "ChromaDB"],
+      "Built a document intelligence system that answers questions from PDFs using semantic search, vector embeddings, and local language models. Designed a retrieval pipeline to generate context-grounded responses.",
+    tags: ["Python", "Ollama", "Qwen", "ChromaDB", "RAG"],
     link: "https://github.com/ssashoaib789-art/rag-document-qa",
+    demo: "https://www.loom.com/share/d18c7c31e0184c248aa5772455d266a1",
     gradient: "from-violet-600/20 via-indigo-500/10 to-transparent",
     icon: BrainCircuit,
   },
   {
     number: "02",
     category: "MACHINE LEARNING",
-    title: "Predictive Maintenance",
+    title: "Predictive Maintenance for Electrical Motors",
     description:
-      "Developed an ML pipeline to process electrical motor sensor signals, extract statistical features and classify motor operating conditions.",
-    tags: ["Python", "Scikit-learn", "Random Forest"],
+      "Developed a machine learning pipeline to analyze electrical motor sensor data, extract statistical features, and classify motor conditions for predictive maintenance.",
+    tags: ["Python", "Scikit-learn", "Random Forest", "Signal Processing"],
     link: "",
+    demo: "",
     gradient: "from-cyan-600/20 via-blue-500/10 to-transparent",
-    icon: Code2,
+    icon: Database,
   },
   {
     number: "03",
-    category: "APPLIED AI / HEALTHCARE",
+    category: "HEALTHCARE AI",
     title: "Healthcare Intelligence System",
     description:
-      "Created an intelligent healthcare analytics platform combining machine learning predictions, anomaly detection and interactive dashboards.",
-    tags: ["Streamlit", "Python", "SQLite", "ML"],
+      "Created a healthcare analytics application combining machine learning, anomaly detection, and interactive dashboards to support data-driven insights.",
+    tags: ["Python", "Streamlit", "Scikit-learn", "SQLite"],
     link: "",
+    demo: "",
     gradient: "from-emerald-600/20 via-teal-500/10 to-transparent",
-    icon: Database,
+    icon: Sparkles,
   },
 ];
 
 const skills = [
   {
     title: "AI & Machine Learning",
-    items: ["Machine Learning", "PyTorch", "Scikit-learn", "Transformers"],
+    icon: BrainCircuit,
+    items: [
+      "Python",
+      "Machine Learning",
+      "PyTorch",
+      "Scikit-learn",
+      "Transformers",
+    ],
   },
   {
     title: "Generative AI",
-    items: ["RAG", "LLMs", "Ollama", "Embeddings", "ChromaDB"],
+    icon: Sparkles,
+    items: [
+      "Retrieval-Augmented Generation",
+      "LLMs",
+      "Ollama",
+      "Vector Databases",
+      "Embeddings",
+      "ChromaDB",
+    ],
   },
   {
-    title: "Development",
-    items: ["Python", "Flask", "Streamlit", "SQL", "Git"],
+    title: "Development & Tools",
+    icon: Code2,
+    items: ["Flask", "Streamlit", "SQL", "Git", "GitHub", "REST APIs"],
   },
 ];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 25 },
-  visible: { opacity: 1, y: 0 },
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.6 },
 };
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#08080b] text-white">
-      {/* Background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-0 -z-0 h-[650px] w-[900px] max-w-full -translate-x-1/2 rounded-full bg-violet-700/[0.08] blur-[120px]" />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-10">
-        {/* Navigation */}
-        <nav className="flex items-center justify-between border-b border-white/[0.08] py-7">
-          <a href="#" className="text-2xl font-bold tracking-[-0.07em]">
-            shoaib<span className="text-violet-400">.</span>
+    <main className="min-h-screen bg-[#09090f] text-white selection:bg-violet-500/40">
+      {/* NAVIGATION */}
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#09090f]/85 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+          <a href="#" className="text-xl font-bold tracking-tight">
+            SH<span className="text-violet-400">.</span>
           </a>
 
-          <div className="hidden items-center gap-9 text-sm text-zinc-400 md:flex">
-            <a href="#about" className="transition hover:text-white">
-              About
-            </a>
-            <a href="#experience" className="transition hover:text-white">
-              Experience
-            </a>
-            <a href="#projects" className="transition hover:text-white">
-              Projects
-            </a>
-            <a href="#skills" className="transition hover:text-white">
-              Skills
-            </a>
+          <div className="hidden items-center gap-8 text-sm text-zinc-400 md:flex">
+            <a href="#about" className="hover:text-white">About</a>
+            <a href="#experience" className="hover:text-white">Experience</a>
+            <a href="#projects" className="hover:text-white">Projects</a>
+            <a href="#skills" className="hover:text-white">Skills</a>
           </div>
 
           <a
             href="#contact"
-            className="flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm transition hover:border-violet-400"
+            className="rounded-full border border-violet-400/40 px-5 py-2 text-sm text-violet-300 transition hover:bg-violet-500/10"
           >
-            Let's Talk <ArrowUpRight size={15} />
+            Let&apos;s Talk ↗
           </a>
         </nav>
+      </header>
 
-        {/* Hero */}
-        <section className="flex min-h-[85vh] flex-col justify-center py-24">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            transition={{ duration: 0.7 }}
-            variants={fadeUp}
-          >
-            <div className="mb-9 flex w-fit items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs text-zinc-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              Open to AI Engineering Opportunities
-              <Sparkles size={14} className="text-violet-400" />
-            </div>
+      {/* HERO */}
+      <section className="relative mx-auto flex min-h-[85vh] max-w-6xl flex-col justify-center px-6 py-24">
+        <div className="pointer-events-none absolute right-0 top-20 h-80 w-80 rounded-full bg-violet-600/10 blur-[110px]" />
 
-            <p className="mb-5 text-sm font-medium tracking-[0.2em] text-violet-400 uppercase">
-              Hello, I'm Shoaib Ahmed
-            </p>
-
-            <h1 className="max-w-5xl text-[clamp(3.5rem,8vw,7.5rem)] leading-[1.05] font-semibold tracking-[-0.075em]">
-              I build things
-              <br />
-              that <span className="bg-gradient-to-r from-violet-400 via-purple-300 to-indigo-400 bg-clip-text text-transparent">think.</span>
-            </h1>
-
-            <p className="mt-9 max-w-2xl text-lg leading-8 text-zinc-400 md:text-xl">
-              AI Engineer & Python Developer building intelligent
-              applications with Generative AI, machine learning,
-              LLMs and retrieval-augmented generation.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href="#projects"
-                className="flex items-center gap-2 rounded-xl bg-violet-500 px-7 py-4 text-sm font-semibold transition hover:-translate-y-1 hover:bg-violet-400"
-              >
-                Explore My Work <ArrowUpRight size={18} />
-              </a>
-
-              <a
-                href="/resume.pdf"
-                download
-                className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-7 py-4 text-sm font-medium transition hover:bg-white/10"
-              >
-                Download Resume <Download size={17} />
-              </a>
-            </div>
-          </motion.div>
-
-          <div className="mt-20 flex items-center gap-3 text-xs text-zinc-500">
-            <ArrowDown size={15} />
-            SCROLL TO EXPLORE
+        <motion.div {...fadeUp} className="relative">
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-4 py-2 text-xs text-emerald-400">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            Open to AI / ML Opportunities
           </div>
-        </section>
 
-        {/* About */}
-        <section id="about" className="border-t border-white/10 py-28">
-          <p className="mb-5 text-xs font-semibold tracking-[0.2em] text-violet-400">
-            01 / ABOUT
+          <p className="mb-5 text-sm font-medium uppercase tracking-[0.25em] text-violet-400">
+            Hello, I&apos;m Shoaib Ahmed
           </p>
 
-          <div className="grid gap-12 md:grid-cols-2">
-            <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Curious mind.
-              <br />
-              Builder at heart.
-            </h2>
+          <h1 className="max-w-5xl text-5xl font-bold leading-[1.1] tracking-tight sm:text-7xl lg:text-8xl">
+            I build things
+            <br />
+            <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
+              that think.
+            </span>
+          </h1>
 
-            <div className="space-y-6 text-lg leading-8 text-zinc-400">
-              <p>
-                I'm a 2026 B.Tech graduate from KL University,
-                specializing in AI & ML within Electrical and
-                Electronics Engineering.
-              </p>
-
-              <p>
-                I enjoy turning complex problems into practical
-                software, from building document-based AI assistants
-                to developing predictive machine learning systems.
-              </p>
-
-              <div className="flex items-center gap-2 text-sm text-zinc-300">
-                <MapPin size={16} className="text-violet-400" />
-                Andhra Pradesh, India
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Experience */}
-        <section id="experience" className="border-t border-white/10 py-28">
-          <p className="mb-5 text-xs font-semibold tracking-[0.2em] text-violet-400">
-            02 / EXPERIENCE
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-zinc-400">
+            AI Engineer focused on Generative AI, Retrieval-Augmented
+            Generation, Machine Learning, and Python development.
+            I enjoy turning complex ideas into working applications.
           </p>
 
-          <h2 className="mb-12 text-4xl font-semibold tracking-tight md:text-5xl">
-            My journey so far.
+          <div className="mt-10 flex flex-wrap gap-4">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-full bg-violet-500 px-7 py-3 font-medium text-white transition hover:bg-violet-600"
+            >
+              Explore My Work <ArrowUpRight size={18} />
+            </a>
+
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3 font-medium transition hover:border-violet-400"
+            >
+              <Download size={18} /> Resume
+            </a>
+          </div>
+
+          <div className="mt-14 flex flex-wrap items-center gap-6 text-sm text-zinc-500">
+            <span className="flex items-center gap-2">
+              <MapPin size={16} /> Andhra Pradesh, India
+            </span>
+            <span>AI Engineer · Python Developer</span>
+          </div>
+        </motion.div>
+
+        <a
+          href="#about"
+          className="mt-16 flex items-center gap-2 text-sm text-zinc-500 hover:text-white"
+        >
+          Scroll to explore <ArrowDown size={16} />
+        </a>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="border-t border-white/10 px-6 py-28">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl">
+          <p className="mb-4 text-sm uppercase tracking-[0.2em] text-violet-400">
+            01 / About
+          </p>
+
+          <h2 className="mb-8 text-4xl font-bold sm:text-5xl">
+            A little about me.
           </h2>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-7 md:p-10">
-            <div className="flex flex-wrap items-start justify-between gap-5">
+          <div className="grid gap-12 md:grid-cols-2">
+            <p className="text-lg leading-relaxed text-zinc-400">
+              I&apos;m a 2026 B.Tech graduate in Electrical and Electronics
+              Engineering with a specialization in Artificial Intelligence
+              and Machine Learning from KL University.
+            </p>
+
+            <p className="text-lg leading-relaxed text-zinc-400">
+              My interests include building intelligent applications,
+              experimenting with large language models, and developing
+              practical AI systems using Python. I&apos;m particularly
+              interested in RAG pipelines, model evaluation, and
+              real-world AI engineering.
+            </p>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* EXPERIENCE */}
+      <section
+        id="experience"
+        className="border-t border-white/10 bg-white/[0.02] px-6 py-28"
+      >
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl">
+          <p className="mb-4 text-sm uppercase tracking-[0.2em] text-violet-400">
+            02 / Experience
+          </p>
+
+          <h2 className="mb-12 text-4xl font-bold sm:text-5xl">
+            Where I&apos;ve worked.
+          </h2>
+
+          <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10">
+            <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h3 className="text-2xl font-semibold">
                   AI Engineer Intern
@@ -216,169 +235,208 @@ export default function Home() {
                 </p>
               </div>
 
-              <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-400">
-                Nov 2026 – Present
+              <span className="text-sm text-zinc-500">
+                Nov 2026 — Present
               </span>
             </div>
 
-            <p className="mt-7 max-w-3xl leading-8 text-zinc-400">
-              Working with Python and machine learning tools,
-              preparing datasets, evaluating model outputs and
-              documenting experiments in an AI engineering
-              environment.
+            <ul className="mt-8 list-disc space-y-4 pl-5 text-zinc-400">
+              <li>
+                Develop Python components for machine learning and
+                Generative AI workflows.
+              </li>
+              <li>
+                Work with model evaluation, data preparation, and
+                experimentation using AI/ML libraries.
+              </li>
+              <li>
+                Document experiments, findings, and technical
+                implementation details.
+              </li>
+            </ul>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects" className="border-t border-white/10 px-6 py-28">
+        <div className="mx-auto max-w-6xl">
+          <motion.div {...fadeUp} className="mb-14">
+            <p className="mb-4 text-sm uppercase tracking-[0.2em] text-violet-400">
+              03 / Selected Work
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-2">
-              {["Python", "PyTorch", "Transformers", "ML"].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-md bg-white/5 px-3 py-1.5 text-xs text-zinc-400"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
+            <h2 className="text-4xl font-bold sm:text-5xl">
+              Things I&apos;ve built.
+            </h2>
 
-        {/* Projects */}
-        <section id="projects" className="border-t border-white/10 py-28">
-          <p className="mb-5 text-xs font-semibold tracking-[0.2em] text-violet-400">
-            03 / SELECTED WORK
-          </p>
+            <p className="mt-5 max-w-2xl text-zinc-400">
+              A collection of projects exploring Generative AI,
+              machine learning, and intelligent applications.
+            </p>
+          </motion.div>
 
-          <h2 className="mb-5 text-4xl font-semibold tracking-tight md:text-5xl">
-            Proof of work.
-          </h2>
-
-          <p className="mb-14 max-w-2xl text-zinc-400">
-            A selection of projects exploring AI, machine learning,
-            intelligent automation and practical problem solving.
-          </p>
-
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-7 md:grid-cols-2">
             {projects.map((project) => {
               const Icon = project.icon;
 
               return (
-                <div
+                <motion.article
                   key={project.number}
-                  className="group overflow-hidden rounded-2xl border border-white/10 bg-[#101014] transition duration-300 hover:-translate-y-1 hover:border-violet-500/40"
+                  {...fadeUp}
+                  className="group overflow-hidden rounded-3xl border border-white/10 bg-[#11111a] transition hover:border-violet-400/40"
                 >
                   <div
-                    className={`flex h-48 items-center justify-center bg-gradient-to-br ${project.gradient}`}
+                    className={`flex h-52 items-center justify-center bg-gradient-to-br ${project.gradient}`}
                   >
                     <Icon
-                      size={65}
+                      size={72}
                       strokeWidth={1}
-                      className="text-white/60 transition duration-300 group-hover:scale-110"
+                      className="text-white/60 transition duration-300 group-hover:scale-110 group-hover:text-violet-300"
                     />
                   </div>
 
                   <div className="p-7">
                     <div className="mb-5 flex items-center justify-between">
-                      <span className="text-xs tracking-widest text-violet-400">
+                      <span className="text-xs font-semibold tracking-[0.15em] text-violet-400">
                         {project.category}
                       </span>
-                      <span className="text-xs text-zinc-600">
+                      <span className="text-sm text-zinc-600">
                         {project.number}
                       </span>
                     </div>
 
-                    <h3 className="mb-4 text-2xl font-semibold">
+                    <h3 className="text-2xl font-semibold tracking-tight">
                       {project.title}
                     </h3>
 
-                    <p className="mb-7 leading-7 text-zinc-400">
+                    <p className="mt-4 leading-relaxed text-zinc-400">
                       {project.description}
                     </p>
 
-                    <div className="mb-7 flex flex-wrap gap-2">
+                    <div className="mt-6 flex flex-wrap gap-2">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-md border border-white/10 px-3 py-1.5 text-xs text-zinc-400"
+                          className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-300"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
 
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-medium hover:text-violet-400"
+                    <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-white/10 pt-6">
+                      {project.link && (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-sm font-medium text-white transition hover:text-violet-400"
+                        >
+                          View on GitHub <ExternalLink size={15} />
+                        </a>
+                      )}
+
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-sm font-medium text-violet-400 transition hover:text-violet-300"
+                        >
+                          <Play size={16} /> Watch Project Demo
+                          <ExternalLink size={15} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* SKILLS */}
+      <section
+        id="skills"
+        className="border-t border-white/10 bg-white/[0.02] px-6 py-28"
+      >
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl">
+          <p className="mb-4 text-sm uppercase tracking-[0.2em] text-violet-400">
+            04 / Expertise
+          </p>
+
+          <h2 className="mb-12 text-4xl font-bold sm:text-5xl">
+            My technical toolkit.
+          </h2>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {skills.map((skill) => {
+              const Icon = skill.icon;
+
+              return (
+                <div
+                  key={skill.title}
+                  className="rounded-3xl border border-white/10 bg-[#11111a] p-8"
+                >
+                  <Icon size={30} className="mb-6 text-violet-400" />
+
+                  <h3 className="mb-6 text-xl font-semibold">
+                    {skill.title}
+                  </h3>
+
+                  <div className="flex flex-wrap gap-2">
+                    {skill.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-lg bg-white/5 px-3 py-2 text-sm text-zinc-400"
                       >
-                        View on GitHub <ExternalLink size={15} />
-                      </a>
-                    )}
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </div>
               );
             })}
           </div>
-        </section>
+        </motion.div>
+      </section>
 
-        {/* Skills */}
-        <section id="skills" className="border-t border-white/10 py-28">
-          <p className="mb-5 text-xs font-semibold tracking-[0.2em] text-violet-400">
-            04 / EXPERTISE
+      {/* CONTACT */}
+      <section id="contact" className="border-t border-white/10 px-6 py-28">
+        <motion.div
+          {...fadeUp}
+          className="mx-auto max-w-6xl text-center"
+        >
+          <p className="mb-5 text-sm uppercase tracking-[0.2em] text-violet-400">
+            05 / Contact
           </p>
 
-          <h2 className="mb-12 text-4xl font-semibold tracking-tight md:text-5xl">
-            My toolkit.
-          </h2>
-
-          <div className="grid gap-5 md:grid-cols-3">
-            {skills.map((group) => (
-              <div
-                key={group.title}
-                className="rounded-2xl border border-white/10 bg-white/[0.025] p-7"
-              >
-                <h3 className="mb-7 text-lg font-semibold">
-                  {group.title}
-                </h3>
-
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-lg bg-white/[0.06] px-3 py-2 text-xs text-zinc-300"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="border-t border-white/10 py-32">
-          <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-violet-400">
-            05 / GET IN TOUCH
-          </p>
-
-          <h2 className="max-w-4xl text-5xl font-semibold leading-tight tracking-[-0.05em] md:text-7xl">
-            Have something
+          <h2 className="text-4xl font-bold sm:text-6xl">
+            Let&apos;s build something
             <br />
-            in mind? <span className="text-violet-400">Let's talk.</span>
+            <span className="text-violet-400">intelligent.</span>
           </h2>
 
-          <p className="mt-8 max-w-xl text-lg leading-8 text-zinc-400">
-            I'm open to opportunities in AI Engineering, Machine
-            Learning and Python Development.
+          <p className="mx-auto mt-7 max-w-xl leading-relaxed text-zinc-400">
+            Interested in AI engineering, machine learning, and
+            Python development opportunities. Feel free to reach out.
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
+          <a
+            href="mailto:ssashoaib789@gmail.com"
+            className="mt-10 inline-flex items-center gap-3 rounded-full bg-violet-500 px-8 py-4 font-medium transition hover:bg-violet-600"
+          >
+            <Mail size={18} /> Email Me <ArrowUpRight size={18} />
+          </a>
+
+          <div className="mt-12 flex justify-center gap-8 text-sm text-zinc-400">
             <a
               href="https://github.com/ssashoaib789-art"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl border border-white/15 px-6 py-3 text-sm transition hover:bg-white/10"
+              className="hover:text-white"
             >
               GitHub ↗
             </a>
@@ -387,25 +445,21 @@ export default function Home() {
               href="https://www.linkedin.com/in/shoaib-ahmed-eee-aiml/"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl border border-white/15 px-6 py-3 text-sm transition hover:bg-white/10"
+              className="hover:text-white"
             >
               LinkedIn ↗
             </a>
-
-            <a
-              href="mailto:ssashoaib789@gmail.com"
-              className="flex items-center gap-2 rounded-xl bg-violet-500 px-6 py-3 text-sm font-medium transition hover:bg-violet-400"
-            >
-              <Mail size={16} /> Email Me
-            </a>
           </div>
-        </section>
+        </motion.div>
+      </section>
 
-        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-9 text-sm text-zinc-500">
-          <span>© 2026 Shoaib Ahmed</span>
-          <span>Designed & built with Next.js</span>
-        </footer>
-      </div>
+      {/* FOOTER */}
+      <footer className="border-t border-white/10 px-6 py-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-zinc-500">
+          <p>© 2026 Shoaib Ahmed. All rights reserved.</p>
+          <p>Built with Next.js, Tailwind CSS & Motion.</p>
+        </div>
+      </footer>
     </main>
   );
 }
