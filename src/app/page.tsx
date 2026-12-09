@@ -384,7 +384,7 @@ export default function Home() {
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/shoaib-ahmed-eee-aiml/"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-xl border border-white/15 px-6 py-3 text-sm transition hover:bg-white/10"
