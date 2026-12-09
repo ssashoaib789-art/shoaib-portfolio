@@ -1,7 +1,8 @@
 
 "use client";
 
-import { motion } from "motion/react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowUpRight,
   ArrowDown,
@@ -14,7 +15,29 @@ import {
   Sparkles,
   ExternalLink,
   Play,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Images,
 } from "lucide-react";
+
+const ragScreenshots = [
+  {
+    src: "/projects/rag-interface.png",
+    title: "Document Q&A Interface",
+    description: "Streamlit interface with a six-document knowledge base.",
+  },
+  {
+    src: "/projects/rag-answer.png",
+    title: "Grounded Answer & Citation",
+    description: "Generated answer with a reference to the source PDF and page.",
+  },
+  {
+    src: "/projects/rag-fallback.png",
+    title: "Unsupported Question Handling",
+    description: "Fallback response when relevant document evidence is unavailable.",
+  },
+];
 
 const projects = [
   {
@@ -22,36 +45,49 @@ const projects = [
     category: "GENERATIVE AI / RAG",
     title: "RAG Document Q&A",
     description:
-      "Built a document intelligence system that answers questions from PDFs using semantic search, vector embeddings, and local language models. Designed a retrieval pipeline to generate context-grounded responses.",
-    tags: ["Python", "Ollama", "Qwen", "ChromaDB", "RAG"],
+      "Developed a document intelligence application that retrieves relevant information from PDFs and generates grounded answers using a local language model. Includes source citations and fallback handling for unsupported questions.",
+    tags: [
+      "Python",
+      "Streamlit",
+      "Ollama",
+      "Qwen 2.5 3B",
+      "ChromaDB",
+      "Sentence Transformers",
+    ],
     link: "https://github.com/ssashoaib789-art/rag-document-qa",
     demo: "https://www.loom.com/share/d18c7c31e0184c248aa5772455d266a1",
+    image: "/projects/rag-interface.png",
     gradient: "from-violet-600/20 via-indigo-500/10 to-transparent",
     icon: BrainCircuit,
+    hasGallery: true,
   },
   {
     number: "02",
     category: "MACHINE LEARNING",
     title: "Predictive Maintenance for Electrical Motors",
     description:
-      "Developed a machine learning pipeline to analyze electrical motor sensor data, extract statistical features, and classify motor conditions for predictive maintenance.",
+      "Built a machine learning pipeline to process electrical motor sensor signals, extract statistical features, and classify motor operating conditions using supervised learning.",
     tags: ["Python", "Scikit-learn", "Random Forest", "Signal Processing"],
     link: "",
     demo: "",
+    image: "",
     gradient: "from-cyan-600/20 via-blue-500/10 to-transparent",
     icon: Database,
+    hasGallery: false,
   },
   {
     number: "03",
     category: "HEALTHCARE AI",
     title: "Healthcare Intelligence System",
     description:
-      "Created a healthcare analytics application combining machine learning, anomaly detection, and interactive dashboards to support data-driven insights.",
+      "Developed a healthcare analytics application featuring machine learning, anomaly detection, and interactive dashboards for exploring health-related datasets.",
     tags: ["Python", "Streamlit", "Scikit-learn", "SQLite"],
     link: "",
     demo: "",
+    image: "",
     gradient: "from-emerald-600/20 via-teal-500/10 to-transparent",
     icon: Sparkles,
+    hasGallery: false,
   },
 ];
 
@@ -94,6 +130,21 @@ const fadeUp = {
 };
 
 export default function Home() {
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [activeScreenshot, setActiveScreenshot] = useState(0);
+
+  const openGallery = (index = 0) => {
+    setActiveScreenshot(index);
+    setGalleryOpen(true);
+  };
+
+  const changeScreenshot = (direction: number) => {
+    setActiveScreenshot((current) =>
+      (current + direction + ragScreenshots.length) %
+      ragScreenshots.length
+    );
+  };
+
   return (
     <main className="min-h-screen bg-[#09090f] text-white selection:bg-violet-500/40">
       {/* NAVIGATION */}
@@ -286,16 +337,37 @@ export default function Home() {
                   {...fadeUp}
                   className="group overflow-hidden rounded-3xl border border-white/10 bg-[#11111a] transition hover:border-violet-400/40"
                 >
+                  {/* PROJECT IMAGE */}
                   <div
-                    className={`flex h-52 items-center justify-center bg-gradient-to-br ${project.gradient}`}
+                    className={`relative flex h-56 items-center justify-center overflow-hidden bg-gradient-to-br ${project.gradient}`}
                   >
-                    <Icon
-                      size={72}
-                      strokeWidth={1}
-                      className="text-white/60 transition duration-300 group-hover:scale-110 group-hover:text-violet-300"
-                    />
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={`${project.title} screenshot`}
+                        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <Icon
+                        size={72}
+                        strokeWidth={1}
+                        className="text-white/60 transition duration-300 group-hover:scale-110 group-hover:text-violet-300"
+                      />
+                    )}
+
+                    {project.hasGallery && (
+                      <button
+                        type="button"
+                        onClick={() => openGallery(0)}
+                        className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full border border-white/20 bg-black/75 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-violet-600"
+                      >
+                        <Images size={15} />
+                        View Screenshots
+                      </button>
+                    )}
                   </div>
 
+                  {/* PROJECT CONTENT */}
                   <div className="p-7">
                     <div className="mb-5 flex items-center justify-between">
                       <span className="text-xs font-semibold tracking-[0.15em] text-violet-400">
@@ -344,9 +416,21 @@ export default function Home() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 text-sm font-medium text-violet-400 transition hover:text-violet-300"
                         >
-                          <Play size={16} /> Watch Project Demo
+                          <Play size={16} />
+                          Watch Project Demo
                           <ExternalLink size={15} />
                         </a>
+                      )}
+
+                      {project.hasGallery && (
+                        <button
+                          type="button"
+                          onClick={() => openGallery(0)}
+                          className="inline-flex items-center gap-2 text-sm font-medium text-zinc-300 transition hover:text-violet-400"
+                        >
+                          <Images size={16} />
+                          View Gallery
+                        </button>
                       )}
                     </div>
                   </div>
@@ -428,7 +512,9 @@ export default function Home() {
             href="mailto:ssashoaib789@gmail.com"
             className="mt-10 inline-flex items-center gap-3 rounded-full bg-violet-500 px-8 py-4 font-medium transition hover:bg-violet-600"
           >
-            <Mail size={18} /> Email Me <ArrowUpRight size={18} />
+            <Mail size={18} />
+            Email Me
+            <ArrowUpRight size={18} />
           </a>
 
           <div className="mt-12 flex justify-center gap-8 text-sm text-zinc-400">
@@ -460,6 +546,97 @@ export default function Home() {
           <p>Built with Next.js, Tailwind CSS & Motion.</p>
         </div>
       </footer>
+
+      {/* SCREENSHOT GALLERY MODAL */}
+      <AnimatePresence>
+        {galleryOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 backdrop-blur-xl sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label="RAG project screenshots"
+          >
+            <div className="flex w-full max-w-6xl flex-col gap-5">
+              {/* GALLERY HEADER */}
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.2em] text-violet-400">
+                    RAG DOCUMENT Q&A
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold sm:text-2xl">
+                    {ragScreenshots[activeScreenshot].title}
+                  </h3>
+                  <p className="mt-2 text-sm text-zinc-400">
+                    {ragScreenshots[activeScreenshot].description}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setGalleryOpen(false)}
+                  className="rounded-full border border-white/20 bg-white/10 p-3 transition hover:bg-white/20"
+                  aria-label="Close gallery"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              {/* MAIN SCREENSHOT */}
+              <div className="relative flex items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#11111a]">
+                <img
+                  src={ragScreenshots[activeScreenshot].src}
+                  alt={ragScreenshots[activeScreenshot].title}
+                  className="max-h-[60vh] w-full object-contain"
+                />
+              </div>
+
+              {/* GALLERY CONTROLS */}
+              <div className="flex items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={() => changeScreenshot(-1)}
+                  className="rounded-full border border-white/20 p-3 transition hover:bg-white/10"
+                  aria-label="Previous screenshot"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+
+                <div className="flex items-center gap-3">
+                  {ragScreenshots.map((screenshot, index) => (
+                    <button
+                      key={screenshot.src}
+                      type="button"
+                      onClick={() => setActiveScreenshot(index)}
+                      className={`h-2.5 rounded-full transition-all ${
+                        index === activeScreenshot
+                          ? "w-8 bg-violet-400"
+                          : "w-2.5 bg-zinc-600 hover:bg-zinc-400"
+                      }`}
+                      aria-label={`View screenshot ${index + 1}`}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => changeScreenshot(1)}
+                  className="rounded-full border border-white/20 p-3 transition hover:bg-white/10"
+                  aria-label="Next screenshot"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+
+              <p className="text-center text-xs text-zinc-500">
+                {activeScreenshot + 1} of {ragScreenshots.length} screenshots
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }
